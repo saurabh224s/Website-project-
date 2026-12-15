@@ -35,3 +35,11 @@
 .hero-readout{font-variant-numeric:tabular-nums}
 @media(hover:none),(pointer:coarse){.hero{cursor:auto}.custom-cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.hello-halo{animation:none}.work-item,.poster-drive .drive-shape,.poster-shore .shore-shape,.poster-system .system-shape{transition:none}}
+
+
+/* WebGL refractive field: a subtle translucent layer beneath the hero type. */
+.hello-stage{isolation:isolate}
+.glass-field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92;mix-blend-mode:screen}
+.hello-3d{z-index:1;position:relative}
+.hello-halo{display:none}
+@media(prefers-reduced-motion:reduce){.glass-field{opacity:.72}}
