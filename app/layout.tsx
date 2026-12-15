@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SmoothScroll } from "./smooth-scroll";
 
 export const metadata: Metadata = {
   title: "HAOQI©2026 — Design Engineering / Digital Craft",
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><SmoothScroll>{children}</SmoothScroll></body></html>;
 }
