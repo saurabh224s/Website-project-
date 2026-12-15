@@ -49,11 +49,40 @@ export default function Home() {
 
   useEffect(() => {
     const move = (event: MouseEvent) => setPointer({ x: Math.round(event.clientX), y: Math.round(event.clientY) });
-    const progress = () => setScroll(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    let lastY = window.scrollY;
+    let lastTime = performance.now();
+    let velocity = 0;
+    let decayFrame = 0;
+    const progress = () => {
+      const now = performance.now();
+      const y = window.scrollY;
+      const elapsed = Math.max(1, now - lastTime);
+      velocity = Math.min(1, Math.abs(y - lastY) / elapsed / 2);
+      document.documentElement.style.setProperty("--scroll-shift", `${(-velocity * 18).toFixed(2)}px`);
+      if (decayFrame) cancelAnimationFrame(decayFrame);
+      const decay = () => {
+        velocity *= 0.82;
+        document.documentElement.style.setProperty("--scroll-shift", `${(-velocity * 18).toFixed(2)}px`);
+        if (velocity > 0.008) decayFrame = requestAnimationFrame(decay);
+        else {
+          decayFrame = 0;
+          document.documentElement.style.setProperty("--scroll-shift", "0px");
+        }
+      };
+      decayFrame = requestAnimationFrame(decay);
+      lastY = y;
+      lastTime = now;
+      setScroll(y / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    };
     window.addEventListener("mousemove", move, { passive: true });
     window.addEventListener("scroll", progress, { passive: true });
     progress();
-    return () => { window.removeEventListener("mousemove", move); window.removeEventListener("scroll", progress); };
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("scroll", progress);
+      if (decayFrame) cancelAnimationFrame(decayFrame);
+      document.documentElement.style.removeProperty("--scroll-shift");
+    };
   }, []);
 
   function toggleSound() {
