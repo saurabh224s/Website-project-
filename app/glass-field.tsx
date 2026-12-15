@@ -23,6 +23,15 @@ float sdEllipse(vec2 p, vec2 r) {
   float k1 = length(p / (r * r));
   return k0 * (k0 - 1.0) / max(k1, 0.0001);
 }
+float field(vec2 p) {
+  float wobble = sin(uTime * 0.45 + p.x * 5.0) * 0.012
+               + cos(uTime * 0.32 + p.y * 6.0) * 0.009;
+  vec2 q = p - vec2(0.0, wobble) - (uPointer - 0.5) * vec2(uResolution.x / uResolution.y, 1.0) * 0.035;
+  float d1 = sdEllipse(q, vec2(0.38, 0.20));
+  float d2 = sdEllipse(p - vec2(-0.29, 0.08), vec2(0.17, 0.105));
+  float d3 = sdEllipse(p - vec2(0.31, -0.07), vec2(0.14, 0.09));
+  return min(d1, min(d2, d3));
+}
 
 void main() {
   vec2 uv = vUv;
@@ -31,18 +40,13 @@ void main() {
   vec2 mouse = (uPointer - 0.5);
   mouse.x *= uResolution.x / uResolution.y;
 
-  float wobble = sin(uTime * 0.45 + p.x * 5.0) * 0.012
-               + cos(uTime * 0.32 + p.y * 6.0) * 0.009;
-  vec2 q = p - vec2(0.0, wobble) - mouse * 0.035;
-  float d1 = sdEllipse(q, vec2(0.38, 0.20));
-  float d2 = sdEllipse(p - vec2(-0.29, 0.08), vec2(0.17, 0.105));
-  float d3 = sdEllipse(p - vec2(0.31, -0.07), vec2(0.14, 0.09));
-  float d = min(d1, min(d2, d3));
+  float d = field(p);
   float edge = 1.0 - smoothstep(-0.018, 0.025, d);
   float rim = 1.0 - smoothstep(0.0, 0.045, abs(d));
   float inner = 1.0 - smoothstep(-0.15, 0.03, d);
 
-  vec2 grad = normalize(vec2(dFdx(d), dFdy(d)) + vec2(0.0001));
+  float epsilon = 0.0015;
+  vec2 grad = normalize(vec2(field(p + vec2(epsilon, 0.0)) - field(p - vec2(epsilon, 0.0)), field(p + vec2(0.0, epsilon)) - field(p - vec2(0.0, epsilon))) + vec2(0.0001));
   vec2 lightDir = normalize(vec2(-0.42, 0.68));
   float spec = pow(max(dot(grad, lightDir), 0.0), 2.0);
   float glint = pow(max(0.0, 1.0 - length((p - vec2(-0.17, 0.105)) * vec2(2.1, 4.0))), 12.0);
