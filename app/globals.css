@@ -232,3 +232,7 @@
 @media(prefers-reduced-motion:reduce) {
   .hero:before { animation: none; }
 }
+
+/* Scroll-velocity response: the poster surface follows fast wheel/touch movement with a restrained inertial lift. */
+.work-item .poster { transform: translateY(var(--scroll-shift, 0px)); transition: transform .16s ease-out; }
+@media(prefers-reduced-motion:reduce) { .work-item .poster { transform: none; transition: none; } }
