@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
 
 const coding = [
   { id: "01", name: "Reunimos™", year: "2024—2026", href: "https://reunimos.cc" },
@@ -103,10 +103,10 @@ export default function Home() {
       <div className="sticker sticker-headphones"><Sticker type="headphones"/></div>
       <div className="hello-stage" aria-hidden="true">
         <div className="hello-halo"/>
-        <div className="hello-3d"><span>hello</span></div>
+        <div className="hello-3d" style={{ transform: `perspective(900px) rotateX(${((pointer.y / 900) - 0.5) * -8}deg) rotateY(${((pointer.x / 1440) - 0.5) * 12}deg) rotate(-8deg) scaleX(1.04)` }}><span>hello</span></div>
       </div>
       <div className="hero-statement">I BRING<br/>CRAFT &amp; TASTE<br/>TO DIGITAL WORK</div>
-      <div className="hero-readout"><span>GMT+8&nbsp; CN&nbsp; 15:01&nbsp; 31°C</span><span>{String(pointer.x).padStart(4,"0")} X&nbsp; {String(pointer.y).padStart(4,"0")} Y</span></div>
+      <div className="hero-readout"><span>GMT+8&nbsp; CN&nbsp; {time}&nbsp; LOCAL</span><span>{String(pointer.x).padStart(4,"0")} X&nbsp; {String(pointer.y).padStart(4,"0")} Y</span></div>
       <div className="hero-bottom-note"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
     </section>
 
@@ -153,6 +153,6 @@ export default function Home() {
       <a className="email" href="mailto:curiosity.wen@gmail.com">curiosity.wen@gmail.com <ArrowUpRight/></a>
       <div className="footer-base"><span>HAOQI©2026<br/>MADE WITH CRAFT &amp; TASTE</span><span>THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</span><span>GMT+8 / CN<br/>LOCAL TIME {time}</span></div>
     </footer>
-    <div className="scroll-progress" style={{ transform: `scaleX(${scroll})` }}/>
+    <div className="scroll-progress" style={{ transform: `scaleX(${scroll})` }}/><div className="custom-cursor" style={{ left: pointer.x, top: pointer.y }} aria-hidden="true"/>
   </main>;
 }
