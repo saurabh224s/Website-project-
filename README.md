@@ -1,6 +1,6 @@
-# HAOQI©2026 — Portfolio Recreation Study
+# HAOQI©2026 — Portfolio recreation study
 
-A responsive Next.js recreation study based on the public visual structure and interaction language of https://haoqi.design/.
+A clean rebuild of a responsive portfolio page inspired by the public structure and text of https://haoqi.design/.
 
 ## Run locally
 
@@ -9,22 +9,19 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-## Build
+## Production build
 
 ```bash
 npm run build
 npm start
 ```
 
-## Implementation notes
+## Notes
 
-- Next.js App Router + React + TypeScript
-- Lenis smooth scrolling with reduced-motion support
-- Motion-driven hero parallax
-- Responsive layout, live clock and pointer telemetry
-- Theme toggle, sound feedback toggle, responsive navigation
-- CSS-generated artwork is used instead of reusing protected portfolio imagery, models, fonts or audio.
+- Next.js App Router, React, and TypeScript.
+- Responsive hero, about, coding-project, selected-work, purpose, and contact sections.
+- Live local clock, pointer coordinates, mobile navigation, and theme toggle.
+- Links are included only where a destination is visible in the public reference; unverified destinations are intentionally not guessed.
+- Portfolio artwork is recreated with CSS rather than copied from the original site.
 
-This is an independent recreation study and is not affiliated with or endorsed by Haoqi Wen. Original brand identity, media, code and portfolio assets remain the property of their respective owners. Replace any personal details and external destinations before presenting this as your own portfolio.
+This is an independent recreation study and is not affiliated with or endorsed by Haoqi Wen. Original brand identity, media, code, and portfolio assets remain the property of their respective owners.
