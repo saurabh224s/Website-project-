@@ -86,6 +86,7 @@ export function GlassField() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    let disposed = false;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -121,6 +122,13 @@ export function GlassField() {
     context.font = 'italic 900 548px "TikTok Sans", Arial, sans-serif';
     context.fillStyle = "#fff";
     context.fillText("hello", 1024, 384, 1900);
+    void document.fonts.load('italic 900 548px "TikTok Sans"').then(() => {
+      if (disposed) return;
+      context.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      context.fillText("hello", 1024, 384, 1900);
+      maskTexture.needsUpdate = true;
+      if (reducedMotion) render(performance.now());
+    }).catch(() => undefined);
 
     const maskTexture = new THREE.CanvasTexture(maskCanvas);
     maskTexture.minFilter = THREE.LinearFilter;
@@ -173,7 +181,6 @@ export function GlassField() {
     let lastTime = performance.now();
     let raf = 0;
     let visible = true;
-    let disposed = false;
 
     const onPointerMove = (event: PointerEvent) => {
       const bounds = canvas.getBoundingClientRect();
