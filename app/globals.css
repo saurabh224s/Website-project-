@@ -59,3 +59,5 @@
     to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
   }
 }
+
+.hello-stage:before{content:"";position:absolute;z-index:0;inset:10% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.34),rgba(255,255,255,.08) 45%,transparent 72%);filter:blur(22px);pointer-events:none}
