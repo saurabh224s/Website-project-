@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "HAOQI©2026 — Design Engineering / Digital Craft",
-  description: "Portfolio recreation study based on the public work and writing of Haoqi Wen.",
+  description: "A portfolio reference recreation study inspired by Haoqi Wen’s public website.",
   metadataBase: new URL("https://website-project-eight-nu.vercel.app"),
   openGraph: {
     title: "HAOQI©2026 — Design Engineering / Digital Craft",
