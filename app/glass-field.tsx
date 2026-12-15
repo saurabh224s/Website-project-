@@ -118,7 +118,7 @@ export function GlassField() {
     context.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.font = 'italic 900 548px Georgia, "Times New Roman", serif';
+    context.font = 'italic 900 548px "TikTok Sans", Arial, sans-serif';
     context.fillStyle = "#fff";
     context.fillText("hello", 1024, 384, 1900);
 
