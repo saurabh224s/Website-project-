@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { GlassField } from "./glass-field";
 
 const coding = [
   { id: "01", name: "Reunimos™", year: "2024—2026", href: "https://reunimos.cc" },
@@ -102,7 +103,7 @@ export default function Home() {
       <div className="sticker sticker-face"><Sticker type="face"/></div>
       <div className="sticker sticker-headphones"><Sticker type="headphones"/></div>
       <div className="hello-stage" aria-hidden="true">
-        <div className="hello-halo"/>
+        <GlassField />
         <div className="hello-3d" style={{ transform: `perspective(900px) rotateX(${((pointer.y / 900) - 0.5) * -8}deg) rotateY(${((pointer.x / 1440) - 0.5) * 12}deg) rotate(-8deg) scaleX(1.04)` }}><span>hello</span></div>
       </div>
       <div className="hero-statement">I BRING<br/>CRAFT &amp; TASTE<br/>TO DIGITAL WORK</div>
