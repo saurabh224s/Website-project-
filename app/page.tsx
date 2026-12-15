@@ -94,7 +94,8 @@ export default function Home() {
     <section className="hero" id="top">
       <div className="grid-layer"/>
       <div className="hero-top">
-        <div className="identity"><span>DESIGN &amp;</span><span>ENGINEERING</span><small>THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</small></div>
+        <div className="identity"><span>DESIGN &amp;</span><span>ENGINEERING</span></div>
+        <div className="hero-manifesto">THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</div>
         <div className="hero-intro">I’m Haoqi Wen, leading<br/>Design Engineering and AI<br/>exploration at ■■■■■■,<br/>engineering, and AI at scale.<br/>Outside work, I build design<br/>tools for team efficiency.</div>
         <a href="#contact" className="contact-top">CONTACT <ArrowUpRight size={12}/></a>
       </div>
@@ -152,6 +153,7 @@ export default function Home() {
       <div className="eyebrow">05 / CONTACT</div>
       <div className="footer-heading"><span>LET’S CREATE</span><span>SOMETHING</span><span>EXTRAORDINARY<sup>↗</sup></span></div>
       <a className="email" href="mailto:curiosity.wen@gmail.com">curiosity.wen@gmail.com <ArrowUpRight/></a>
+      <nav className="footer-links" aria-label="Social links"><a href="https://twitter.com/wenhaoqi" target="_blank" rel="noreferrer">TWITTER / X <ArrowUpRight size={13}/></a><a href="https://www.figma.com/@wenhaoqi" target="_blank" rel="noreferrer">FIGMA <ArrowUpRight size={13}/></a><a href="https://github.com/wenhaoqiasd" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></nav>
       <div className="footer-base"><span>HAOQI©2026<br/>MADE WITH CRAFT &amp; TASTE</span><span>THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</span><span>GMT+8 / CN<br/>LOCAL TIME {time}</span></div>
     </footer>
     <div className="scroll-progress" style={{ transform: `scaleX(${scroll})` }}/><div className="custom-cursor" style={{ left: pointer.x, top: pointer.y }} aria-hidden="true"/>
