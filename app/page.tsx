@@ -6,18 +6,18 @@ import { GlassField } from "./glass-field";
 
 const coding = [
   { id: "01", name: "Reunimos™", year: "2024—2026", href: "https://reunimos.cc" },
-  { id: "02", name: "Inspire Mono", year: "2025" },
-  { id: "03", name: "Wasm design utils", year: "2025" },
-  { id: "04", name: "VectorSymbols", year: "2023" },
-  { id: "05", name: "DarkSide", year: "2021" },
+  { id: "02", name: "Inspire Mono", year: "2025", href: "https://haoqi.design/inspire_mono" },
+  { id: "03", name: "Wasm design utils", year: "2025", href: "https://haoqi.design/wasm_design_utils" },
+  { id: "04", name: "VectorSymbols", year: "2023", href: "https://www.figma.com/community/plugin/1255914175202017737/vectorsymbols" },
+  { id: "05", name: "DarkSide", year: "2021", href: "https://www.figma.com/community/plugin/986289377230504703/darkside" },
 ];
 
 const work = [
-  { id: "06", name: "aDrive 阿里云盘", year: "2020—2022", kind: "PRODUCT DESIGN", href: "https://www.alipan.com/", art: "drive" },
-  { id: "07", name: "Shore Icon", year: "2022", kind: "ICON SYSTEM", art: "shore" },
-  { id: "08", name: "Teambition", year: "2018—2020", kind: "PRODUCT DESIGN", href: "https://www.teambition.com/", art: "team" },
-  { id: "09", name: "FoF: See Hear Touch", year: "2022", kind: "EVENT / EXHIBITION", href: "https://friends.figma.com/", art: "senses" },
-  { id: "10", name: "FoF: Design System", year: "2021", kind: "EVENT / COMMUNITY", href: "https://friends.figma.com/", art: "system" },
+  { id: "06", name: "aDrive 阿里云盘", year: "2020—2022", kind: "PRODUCT DESIGN", href: "https://haoqi.design/adrive", art: "drive" },
+  { id: "07", name: "Shore Icon", year: "2022", kind: "ICON SYSTEM", href: "https://haoqi.design/shore_icon", art: "shore" },
+  { id: "08", name: "Teambition", year: "2018—2020", kind: "PRODUCT DESIGN", href: "https://haoqi.design/teambition", art: "team" },
+  { id: "09", name: "FoF: See Hear Touch", year: "2022", kind: "EVENT / EXHIBITION", href: "https://friends.figma.com/events/details/figma-shanghai-presents-see-hear-touch/", art: "senses" },
+  { id: "10", name: "FoF: Design System", year: "2021", kind: "EVENT / COMMUNITY", href: "https://friends.figma.com/events/details/figma-shanghai-presents-design-system/", art: "system" },
 ];
 
 function useLocalTime() {
@@ -49,11 +49,40 @@ export default function Home() {
 
   useEffect(() => {
     const move = (event: MouseEvent) => setPointer({ x: Math.round(event.clientX), y: Math.round(event.clientY) });
-    const progress = () => setScroll(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    let lastY = window.scrollY;
+    let lastTime = performance.now();
+    let velocity = 0;
+    let decayFrame = 0;
+    const progress = () => {
+      const now = performance.now();
+      const y = window.scrollY;
+      const elapsed = Math.max(1, now - lastTime);
+      velocity = Math.min(1, Math.abs(y - lastY) / elapsed / 2);
+      document.documentElement.style.setProperty("--scroll-shift", `${(-velocity * 18).toFixed(2)}px`);
+      if (decayFrame) cancelAnimationFrame(decayFrame);
+      const decay = () => {
+        velocity *= 0.82;
+        document.documentElement.style.setProperty("--scroll-shift", `${(-velocity * 18).toFixed(2)}px`);
+        if (velocity > 0.008) decayFrame = requestAnimationFrame(decay);
+        else {
+          decayFrame = 0;
+          document.documentElement.style.setProperty("--scroll-shift", "0px");
+        }
+      };
+      decayFrame = requestAnimationFrame(decay);
+      lastY = y;
+      lastTime = now;
+      setScroll(y / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    };
     window.addEventListener("mousemove", move, { passive: true });
     window.addEventListener("scroll", progress, { passive: true });
     progress();
-    return () => { window.removeEventListener("mousemove", move); window.removeEventListener("scroll", progress); };
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("scroll", progress);
+      if (decayFrame) cancelAnimationFrame(decayFrame);
+      document.documentElement.style.removeProperty("--scroll-shift");
+    };
   }, []);
 
   function toggleSound() {
@@ -94,7 +123,8 @@ export default function Home() {
     <section className="hero" id="top">
       <div className="grid-layer"/>
       <div className="hero-top">
-        <div className="identity"><span>DESIGN &amp;</span><span>ENGINEERING</span><small>THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</small></div>
+        <div className="identity"><span>DESIGN &amp;</span><span>ENGINEERING</span></div>
+        <div className="hero-manifesto">THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</div>
         <div className="hero-intro">I’m Haoqi Wen, leading<br/>Design Engineering and AI<br/>exploration at ■■■■■■,<br/>engineering, and AI at scale.<br/>Outside work, I build design<br/>tools for team efficiency.</div>
         <a href="#contact" className="contact-top">CONTACT <ArrowUpRight size={12}/></a>
       </div>
@@ -152,6 +182,7 @@ export default function Home() {
       <div className="eyebrow">05 / CONTACT</div>
       <div className="footer-heading"><span>LET’S CREATE</span><span>SOMETHING</span><span>EXTRAORDINARY<sup>↗</sup></span></div>
       <a className="email" href="mailto:curiosity.wen@gmail.com">curiosity.wen@gmail.com <ArrowUpRight/></a>
+      <nav className="footer-links" aria-label="Social links"><a href="https://twitter.com/wenhaoqi" target="_blank" rel="noreferrer">TWITTER / X <ArrowUpRight size={13}/></a><a href="https://www.figma.com/@wenhaoqi" target="_blank" rel="noreferrer">FIGMA <ArrowUpRight size={13}/></a><a href="https://github.com/wenhaoqiasd" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></nav>
       <div className="footer-base"><span>HAOQI©2026<br/>MADE WITH CRAFT &amp; TASTE</span><span>THINKING IN SYSTEMS.<br/>DESIGNING WITH CARE.</span><span>GMT+8 / CN<br/>LOCAL TIME {time}</span></div>
     </footer>
     <div className="scroll-progress" style={{ transform: `scaleX(${scroll})` }}/><div className="custom-cursor" style={{ left: pointer.x, top: pointer.y }} aria-hidden="true"/>
